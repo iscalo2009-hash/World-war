@@ -213,6 +213,14 @@ body.activated #world{filter:drop-shadow(calc(var(--color-shift,0)*1.2px) 0 0 #d
 .paper:after{background:radial-gradient(ellipse at 0 0,#241e19 0,#4d3023 1.2%,#8d502f 2.4%,#bb884b88 4.5%,transparent 9%),radial-gradient(ellipse at 100% 100%,#221c18 0,#513126 1.5%,#855030 2.8%,#ad713e88 5%,transparent 10%),radial-gradient(ellipse at 100% 0,#5c392b 0,#93603566 2.4%,transparent 6%),radial-gradient(ellipse at 0 100%,#5b382a 0,#92603566 2.7%,transparent 7%),linear-gradient(93deg,#24160d44 0%,#7d4d253d .7%,transparent 2.5%,transparent 97%,#83512935 99%,#2c1c1248 100%),linear-gradient(0deg,#24190f99,transparent 15px,transparent calc(100% - 16px),#271b1199)}
 .paper .lettermeta,.paper h2,#letter,.paper .sig{color:#3e2b22}
 @media(max-width:480px){.paper-wear{opacity:1}.paper{padding-left:clamp(22px,7vw,34px);padding-right:clamp(22px,7vw,34px)}}
+
+/* Final paper finish: uneven fibres and scorch shadows, all behind the writing. */
+.paper{background:radial-gradient(ellipse at 30% 18%,#f5e4c1 0,transparent 42%),radial-gradient(ellipse at 85% 78%,#b98d5524,transparent 42%),linear-gradient(105deg,#c39e68,#e5cda2 8%,#efddba 19%,#ead7b1 58%,#e7d0a5 88%,#bb925c);box-shadow:0 22px 72px #000b,inset 0 0 28px #72431e65,inset 0 0 4px #3e261c;border-radius:3px 9px 3px 7px}
+.paper:before{opacity:.29}
+.paper:after{background:radial-gradient(ellipse at 0 0,#30251f 0,#65412c 1.3%,#a76b3c 2.4%,#b9946088 5%,transparent 10%),radial-gradient(ellipse at 100% 100%,#30231d 0,#65402c 1.3%,#98613a 2.9%,#b9946088 5%,transparent 10%),linear-gradient(0deg,#38271caa 0,transparent 13px,transparent calc(100% - 14px),#38271caa);z-index:0;pointer-events:none}
+.paper-wear{opacity:1}
+#letter{color:#38271f;text-shadow:.16px .12px #52372145}
+@media(max-width:480px){.paper{padding-left:clamp(23px,7vw,35px);padding-right:clamp(23px,7vw,35px)}}
 </style></head><body><audio id="battleAudio" loop preload="auto" playsinline hidden src="Warfare%20sound%20effect%205%20-%20WWII%20Berlin%20firefight%20-%20TheMSsoundeffects.mp3"></audio>
 <div id="world" aria-hidden="true"><canvas id="land"></canvas>
 <div id="train"><div class="brake-vapor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 1000 250" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#54574a"/><stop offset=".46" stop-color="#2c3029"/><stop offset="1" stop-color="#181c19"/></linearGradient><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#a18b5d"/><stop offset="1" stop-color="#635438"/></linearGradient><radialGradient id="beam"><stop stop-color="#ffdf8d" stop-opacity=".6"/><stop offset="1" stop-color="#ffdf8d" stop-opacity="0"/></radialGradient><g id="w"><circle r="27" fill="#151916" stroke="#77725c" stroke-width="4"/><circle r="20" fill="#34372f" stroke="#131613" stroke-width="3"/><path d="M-19 0H19M0-19V19M-13-13L13 13M-13 13L13-13" stroke="#8a7c5d" stroke-width="3"/><circle r="5" fill="#a18b63"/></g><g id="smallw"><circle r="16" fill="#161a16" stroke="#66634f" stroke-width="3"/><path d="M-12 0H12M0-12V12M-9-9L9 9M-9 9L9-9" stroke="#77705b" stroke-width="2"/><circle r="3" fill="#ac9166"/></g></defs>
@@ -243,6 +251,9 @@ function paperMarks(seed=444,web=false){
  function poly(pts,col){ops.push({pts,col});}
  function stroke(pts,col,w){ops.push({pts,col,w});}
  function blot(x,y,rx,ry,col,n=22,rough=.25){let pts=[];for(let i=0;i<n;i++){let a=i*Math.PI*2/n,k=r(1-rough,1+rough);pts.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k]);}poly(pts,col);}
+ // Uneven paper pulp: translucent-looking tonal islands and broken fibre strands.
+ for(let i=0;i<105;i++){const x=r(0,595),y=r(0,842),rx=r(8,35),ry=r(3,20);blot(x,y,rx,ry,i%3?'#ead5ae':'#e4cda3',18,.42);}
+ for(let i=0;i<620;i++){const x=r(8,587),y=r(6,836),len=r(.6,4.8),angle=r(0,6.283);stroke([[x,y],[x+Math.cos(angle)*len,y+Math.sin(angle)*len]],i%3?'#cfb58b':'#f4e4c2',r(.15,.38));}
  // Paper fibres, soot flecks and ash grains, with heavier concentrations at the margins.
  for(let i=0;i<1800;i++){let edge=rand()<.72,x=edge?(rand()<.5?r(0,44):595-r(0,44)):r(0,595),y=r(0,842),size=r(.18,1.05);let col=['#d6bc91','#e4cda6','#bc9e73','#c8ae84','#c3a77d'][Math.floor(rand()*5)];blot(x,y,size*r(.7,2),size*.55,col,4,.35);}
  for(let i=0;i<315;i++){let x=rand()<.5?r(2,38):595-r(2,38),y=r(0,842),rad=r(.5,2.6);blot(x,y,rad,rad*r(.3,1.1),['#817464','#a0957d','#b29d7d','#57534a'][Math.floor(rand()*4)],5,.45);}
@@ -264,11 +275,36 @@ function paperMarks(seed=444,web=false){
  for(let i=0;i<125;i++){let x=rand()<.5?r(4,52):r(543,591),y=r(5,837);stroke([[x,y],[x+r(-4,4),y+r(1,8)]],i%3?'#a18b70':'#715f4c',r(.25,.7));}
  // A few faint stains away from the margins, with dried rings, not opaque blood pools.
  for(const [x,y,rx,ry] of [[105,167,29,22],[495,461,36,28],[112,716,33,24]]){blot(x,y,rx,ry,'#d5bd95',35,.15);blot(x,y,rx*.88,ry*.84,'#e5cda5',33,.12);for(let i=0;i<22;i++)blot(x+r(-rx*.8,rx*.8),y+r(-ry*.8,ry*.8),r(.25,.75),r(.2,.7),'#c4a77f',4,.25);}
+ // Smeared dry blood with ragged capillary edges and directional transfer marks.
+ for(const [x,y,dir] of [[12,312,1],[581,594,-1],[24,762,1]]){
+  const pts=[];for(let i=0;i<=13;i++){let t=i/13;pts.push([x+dir*(t*36+r(-1,3)),y+t*32+r(-5,5)]);}
+  for(let j=0;j<7;j++){const a=pts.map(([xx,yy])=>[xx+r(-1.3,1.3),yy+j*.8+r(-1,1)]);stroke(a,['#bb8a71','#ab7460','#a06652','#8f5142','#794137','#9c6352','#be9074'][j],r(.6,2.2));}
+  for(let j=0;j<28;j++){const xx=x+dir*r(1,39),yy=y+r(-10,40);if(rand()<.6)blot(xx,yy,r(.3,1.5),r(.6,2.5),j%3?'#a16c58':'#774438',6,.5);}
+ }
+ // Fragments of ash, dark cinders and the pale rub marks left by grit.
+ for(let i=0;i<135;i++){const left=rand()<.5,x=left?r(5,46):r(549,590),y=r(12,830),z=r(.4,3.6),a=r(0,6.283);
+  blot(x+.9,y+1.1,z*1.1,z*.48,'#b49d7b',5,.45);
+  blot(x,y,z,z*r(.3,.7),i%4?'#73695c':'#453f36',5,.55);
+  stroke([[x,y],[x+Math.cos(a)*z,y+Math.sin(a)*z]],'#c1b4a0',.35);
+ }
+ // Scorched edge bites, with a pale brown halo, ember-dark core and cracked fibres.
+ for(const [side,cy,depth,span] of [[0,165,20,26],[1,380,22,31],[0,655,17,24],[1,785,25,23]]){
+  let x=side?595:0,dir=side?-1:1;for(const [k,col] of [[1.5,'#cc9f66'],[1.15,'#a66d3e'],[.83,'#684332'],[.5,'#332923']]){
+   const pts=[[x,cy-span*k],[x,cy+span*k]];for(let j=12;j>=0;j--){let t=j/12;pts.push([x+dir*(Math.sin(t*Math.PI)*depth*k+r(0,2.7)),cy+(t*2-1)*span*k]);}poly(pts,col);
+  }
+  for(let j=0;j<9;j++){let xx=x+dir*r(5,depth+8),yy=cy+r(-span,span);stroke([[xx,yy],[xx+dir*r(2,7),yy+r(-6,6)],[xx+dir*r(7,11),yy+r(-8,8)]],'#9c724e',r(.24,.5));}
+ }
  // Broken folding lines and wrinkles: irregular highlights next to brown shadows.
  for(const cy of [282,563]){let pts=[];for(let i=0;i<=20;i++)pts.push([i*595/20,cy+Math.sin(i*.9)*2.2+r(-1,1)]);stroke(pts,'#cdb286',1.15);stroke(pts.map(([x,y])=>[x,y+1.4]),'#f8e8c5',.75);}
  for(let i=0;i<55;i++){const side=rand()<.5,x=side?r(5,39):r(556,590),y=r(24,820),len=r(10,42),dir=side?1:-1;let pts=[[x,y],[x+dir*len*.22,y+r(-5,5)],[x+dir*len*.55,y+r(-8,8)],[x+dir*len,y+r(-11,11)]];stroke(pts,'#c3a77d',r(.45,.95));stroke(pts.map(([xx,yy])=>[xx,yy+1]),'#f4e3bf',.55);}
  // Diagonal creases, with shorter branches and narrow highlight/shadow pairs.
  for(const [sx,sy,ex,ey] of [[2,48,148,154],[595,138,467,238],[4,615,154,563],[595,688,440,610],[225,0,258,106],[354,842,328,736]]){let pts=[];for(let j=0;j<=14;j++){let t=j/14;pts.push([sx+(ex-sx)*t+r(-2.3,2.3),sy+(ey-sy)*t+r(-3,3)]);}stroke(pts,'#ceb187',1.6);stroke(pts.map(([x,y])=>[x+.9,y+1.3]),'#f7e8c4',.85);for(let j=3;j<12;j+=4){let [x,y]=pts[j];let branch=[[x,y],[x+r(-7,7),y+r(4,12)],[x+r(-15,15),y+r(14,28)]];stroke(branch,'#d0b58b',.65);}}
+ // Larger crumple facets: faint, angular pressure lines over the writing area.
+ for(const [sx,sy,ex,ey] of [[36,210,262,275],[550,332,345,406],[88,604,250,685],[535,713,381,798]]){
+  const pts=[];for(let j=0;j<=9;j++){let t=j/9;pts.push([sx+(ex-sx)*t+r(-4,4),sy+(ey-sy)*t+r(-5,5)]);}
+  stroke(pts,'#d3b98f',2.1);stroke(pts.map(([x,y])=>[x+.8,y+1.7]),'#f5e5c2',1.15);
+  for(let j=2;j<=7;j+=2){let [x,y]=pts[j];stroke([[x,y],[x+r(-8,8),y+r(7,15)],[x+r(-14,14),y+r(14,24)]],'#ddc59f',.65);}
+ }
  return ops;
 }
 const fmt=n=>Number(n.toFixed(2));
