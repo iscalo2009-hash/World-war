@@ -1,0 +1,11 @@
+const CACHE='world-war-v16';
+const root=new URL('./',self.location.href);
+const page=new URL('index.html',root).href;
+const audio=new URL('Warfare%20sound%20effect%205%20-%20WWII%20Berlin%20firefight%20-%20TheMSsoundeffects.mp3',root).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.add(new Request(page,{cache:'reload'}));try{await cache.add(new Request(audio,{cache:'reload'}));}catch(e){}await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('world-war-')&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return;
+if(req.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(req);if(response.ok)await cache.put(page,response.clone());return response;}catch(e){return (await cache.match(page))||Response.error();}})());return;}
+if(url.pathname===new URL(audio).pathname){event.respondWith((async()=>{const cache=await caches.open(CACHE);const saved=await cache.match(audio);const range=req.headers.get('range');if(saved){if(!range)return saved;const match=/^bytes=(\d*)-(\d*)$/.exec(range);if(!match)return fetch(req);const bytes=await saved.arrayBuffer(),size=bytes.byteLength;let start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2])),end=match[1]&&match[2]?Math.min(size-1,Number(match[2])):size-1;if(start>=size||start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});return new Response(bytes.slice(start,end+1),{status:206,headers:{'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+size}});}
+const res=await fetch(req);if(res.ok&&res.status===200)await cache.put(audio,res.clone());return res;})());}
+});
