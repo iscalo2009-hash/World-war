@@ -1,4 +1,4 @@
-const CACHE='world-war-v20';
+const CACHE='world-war-v19';
 const root=new URL('./',self.location.href);
 const page=new URL('index.html',root).href;
 const audio=new URL('Warfare%20sound%20effect%205%20-%20WWII%20Berlin%20firefight%20-%20TheMSsoundeffects.mp3',root).href;
